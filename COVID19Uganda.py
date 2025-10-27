@@ -3,10 +3,15 @@ from CovidData import CovidData
 
 class COVID19Uganda:
 
-    districts = []
+    def __init__(self):
+    self.districts = []
+
 
     def addDistrict(self, name, confirmedCases, hospitalizations, deaths):
-        return District(name, confirmedCases, hospitalizations, deaths)
+    district = District(name, confirmedCases, hospitalizations, deaths)
+    self.districts.append(district)
+    return district
+
 
     def getCovidDistrictData(self,name):
         return next((d for d in self.districts if d.name == name), None)
@@ -21,7 +26,9 @@ class COVID19Uganda:
 
     def getCovidAverageInformation(self):
         covidCases = self.getCovidSummedInformation();
-        count = len(self.districts)
+        count = len(self.districts) if count == 0:
+    return CovidData(0, 0, 0)
+
 
         return CovidData(covidCases.confirmedCases//count, covidCases.hospitalizations//count,
                          covidCases.deaths//count)
